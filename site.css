@@ -78,3 +78,17 @@ dialog { width: min(1100px, 94vw); padding: 12px; border: 0; background: var(--p
 }
 
 .palco .fel { animation: none !important; transform: none !important; }
+@media (max-width: 760px) {
+ #ferramentas { padding-bottom: 64px; }
+ .hub { gap: 24px; }
+ .hub h2 { font-size: clamp(52px, 14vw, 84px); }
+ .fala p { margin: 14px 0 16px; font-size: 17px; }
+ .fala small { margin-top: 8px; font-size: 14px; }
+ .itens { grid-template-columns: 1fr 1fr; gap: 18px 16px; margin-top: 30px; }
+ .itens button:first-child { grid-column: auto; }
+ .itens button { grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 6px; padding-top: 14px; }
+ .itens img { width: 34px; height: 34px; border-radius: 8px; }
+ .itens b { font-size: 17px; }
+ .itens span { font-size: 14px; line-height: 1.3; }
+ .itens small { font-size: 12.5px; }
+}
