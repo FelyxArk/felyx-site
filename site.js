@@ -100,3 +100,14 @@
   let lw = 0, lh = 0, esp; const re = () => { if (innerWidth === lw && Math.abs(innerHeight - lh) < 120) return; lw = innerWidth; lh = innerHeight; mede(); }; addEventListener("resize", () => { clearTimeout(esp); esp = setTimeout(re, 120); });
   re(); document.fonts.ready.then(mede);
 })();
+// A timeline do topo anda sem fim por script: a animação nunca recomeça, o que no Safari refazia o desenho todo
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const d = document.querySelector(".divisa"), palco = document.querySelector(".palco"); if (!d) return;
+  let a = null, L = 0, x = 0, ult = performance.now();
+  const passo = (ag) => { const dt = Math.min(ag - ult, 100); ult = ag;
+    if (!a || !a.isConnected) { a = d.querySelector(".anda"); L = -parseFloat(d.style.getPropertyValue("--l")) || 0; if (a) a.style.animation = "none"; }
+    if (a && L > 0 && !(palco && palco.classList.contains("para")) && !document.hidden) { x = (x + dt * L / 46000) % L; a.style.transform = "translate3d(" + (-x).toFixed(2) + "px,0,0)"; }
+    requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+})();

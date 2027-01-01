@@ -95,3 +95,5 @@ dialog { width: min(1100px, 94vw); padding: 12px; border: 0; background: var(--p
 
 .palco .texto { animation: none !important; transform: none !important; }
 @media (max-width: 760px) { .janela { --y: 50px; --x: 0px; --g: 3deg; } }
+
+.palco .texto, .palco .fel { will-change: auto !important; }
