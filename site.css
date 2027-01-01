@@ -97,3 +97,17 @@ dialog { width: min(1100px, 94vw); padding: 12px; border: 0; background: var(--p
 @media (max-width: 760px) { .janela { --y: 50px; --x: 0px; --g: 3deg; } }
 
 .palco .texto, .palco .fel { will-change: auto !important; }
+
+@media (max-width: 760px) {
+ .texto p { font-size: 15px; font-weight: 500; line-height: 1.42; margin-top: 14px; max-width: 22em; color: #160a30c7; }
+ .texto .bts { margin-top: 18px; }
+ .texto .bt { font-size: 15px; padding: 11px 16px 12px; }
+}
+
+/* Tablet em pé: menu recolhido e topo empilhado como no celular */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+ .menu { gap: 14px; padding: 0 5vw; } .menu > :not(.marca):not(.fale):not(.abrir) { display: none; } .abrir { display: block; } .menu.aberto { height: auto; flex-wrap: wrap; padding-bottom: 20px; background: #121212; color: #fff; gap: 6px 14px; } .menu.aberto > :not(.marca):not(.fale):not(.abrir) { display: block; order: 2; width: 100%; padding: 9px 0; font-size: 21px; } .menu.aberto .marca, .menu.aberto .fale, .menu.aberto .abrir { margin-top: 6px; } .menu.aberto .fale { background: var(--am); color: #160a30; }
+ .texto p { max-width: 30em; }
+ .texto { top: calc(var(--nav) + 30px); }
+ .texto h1 { font-size: min(var(--h1), 10.6vw); }
+}
