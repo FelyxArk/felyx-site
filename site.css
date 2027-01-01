@@ -68,4 +68,13 @@ dialog { width: min(1100px, 94vw); padding: 12px; border: 0; background: var(--p
   
   .prateleira { grid-template-columns: 1fr; } .destaque { grid-column: auto; padding: 30px 26px 310px; min-height: 0; } .destaque .diz { width: auto; } .dupla { width: 290px; right: calc(50% - 145px); } .vago { min-height: 110px; } .mesa { height: 440px; } .rotulo { width: 210px; padding: 15px 14px 17px 30px; font-size: 20px; } .mais { width: 330px; font-size: 38px; padding: 42px 30px 48px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .anda, .riscos svg, .corre ul { animation: none; } .corre { overflow-x: auto; } .corre ul + ul { display: none; } .riscos svg + svg { display: none; } .meio, .rotulo { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .anda, .riscos svg, .corre ul { animation: none; } .corre { overflow-x: auto; } .corre ul + ul { display: none; } .riscos svg + svg { display: none; } .meio, .rotulo { transition: none !important; } }@media (min-width: 901px) {
+ .hub { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4vw; max-width: 1500px; margin-inline: auto; }
+ .hub h2 { font-size: clamp(56px, 6.6vw, 118px); }
+ .fala p { margin: 24px 0 22px; font-size: clamp(17px, 1.35vw, 21px); }
+ .itens { margin-top: 44px; max-width: 1500px; margin-inline: auto; }
+ .itens b { font-size: clamp(18px, 1.4vw, 22px); }
+ .itens span { font-size: 16px; }
+}
+
+.palco .fel { animation: none !important; transform: none !important; }
